@@ -47,6 +47,23 @@ def test_classifier_error_does_not_disturb_arms_without_a_rate(fast_cfg):
     assert noisy["Y"] == pytest.approx(clean["Y"], rel=1e-12)
 
 
+def test_strategic_relabeling_lowers_revenue(fast_cfg):
+    """Owner-favoring misreadings cut revenue below both the clean and the random run."""
+    clean = run(fast_cfg.with_overrides({"classifier.error_rate": 0.0}), 0, "B6c")
+    random_ = run(fast_cfg.with_overrides({"classifier.error_rate": 0.20}), 0, "B6c")
+    gamed = run(fast_cfg.with_overrides({"classifier.error_rate": 0.20,
+                                         "classifier.strategic": True}), 0, "B6c")
+    assert gamed["sac"] < clean["sac"]
+    assert gamed["sac"] < random_["sac"]
+
+
+def test_strategic_flag_leaves_old_config_hashes_alone(fast_cfg):
+    assert fast_cfg.hash() == fast_cfg.with_overrides(
+        {"classifier.strategic": False}).hash()
+    assert fast_cfg.hash() != fast_cfg.with_overrides(
+        {"classifier.strategic": True}).hash()
+
+
 @pytest.mark.parametrize("eps", [0.05, 0.10, 0.20])
 def test_revenue_error_respects_the_proposition4_bound(fast_cfg, eps):
     """|E[SAC] - SAC*| <= eps (alpha + theta) * ACB, applied to the ratio."""

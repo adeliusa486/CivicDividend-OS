@@ -102,7 +102,7 @@ def test_extends_chain_applies_parent_first(root):
     "E07_phi_sweep", "E08_rate_terms", "E09_payout_paradox",
     "E10_jurisdictions", "E11_avoidance", "E12_five_factor",
     "E13_calibration", "E14_decay", "E15_seed_adequacy", "E16_incidence",
-    "E17_scalability", "A01_flat_rate", "A02_cost_share", "A03_fund_off",
+    "E17_scalability", "E18_strategic_relabeling", "A01_flat_rate", "A02_cost_share", "A03_fund_off",
     "A04_shield_off", "A05_transition_off", "A06_retraining_off",
     "A07_rent_term_off", "A08_augmentation_off", "A09_phi",
     "A10_displacement_off",
@@ -118,7 +118,7 @@ def test_experiments_declare_distinct_ids(root):
     ids = [load_experiment(p)["meta"]["experiment_id"]
            for p in sorted((root / "experiments").glob("*.yaml"))]
     assert len(ids) == len(set(ids)), "two experiments share an experiment_id"
-    assert len(ids) == 27
+    assert len(ids) == 28
 
 
 # ---------------------------------------------------------------------------

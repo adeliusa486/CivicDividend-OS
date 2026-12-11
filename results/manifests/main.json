@@ -35,7 +35,8 @@
   "classifier": {
    "enabled": true,
    "error_rate": 0.0,
-   "kind": "rule_based"
+   "kind": "rule_based",
+   "strategic": false
   },
   "displacement": {
    "eff_floor": 0.25,
@@ -199,12 +200,12 @@
   "implementation": "CPython",
   "machine": "AMD64",
   "packages": {
-   "matplotlib": null,
-   "numpy": "1.26.4",
-   "pandas": null,
-   "pytest": null,
+   "matplotlib": "3.11.0",
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "pytest": "9.0.3",
    "pyyaml": "6.0.3",
-   "scipy": null
+   "scipy": "1.13.0"
   },
   "platform": "Windows-10-10.0.26200-SP0",
   "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
@@ -212,24 +213,33 @@
   "python_full": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
  },
  "experiment_id": "main",
- "finished_at": "2026-11-14T03:23:52+0300",
+ "finished_at": "2026-12-11T02:23:40+0300",
  "git": {
   "branch": "main",
-  "describe": "v1.0.0-4-g7b76a70",
-  "dirty": false,
-  "dirty_files": [],
-  "sha": "7b76a70df5ac5390f37e5aa192f77d00df97e32f",
-  "short_sha": "7b76a70"
+  "describe": "v1.0.1",
+  "dirty": true,
+  "dirty_files": [
+   "M src/cdos/config.py",
+   " M src/cdos/model/economy.py",
+   " M tests/integration/test_wired_channels.py",
+   " M tests/regression/test_audited_baseline.py",
+   " M tests/unit/test_config_and_eval.py",
+   "?? experiments/E18_strategic_relabeling.yaml",
+   "?? results/manifests/E18.json",
+   "?? results/raw/E18.json"
+  ],
+  "sha": "21867c5bb8fa6acb56514596a27a6a155dae09c6",
+  "short_sha": "21867c5"
  },
  "inputs": {
   "C:/Users/Ali Akarma/Documents/GitHub/CivicDividend-OS/configs/base.yaml": "3a99813d0900ed43d2b4059944e27b06d6280aaf4be347d6f5b071ffeb81618a"
  },
  "notes": {},
  "outputs": {
-  "results/raw/main.json": "8e7ebd8e1a5ab0c4721700832053ff86d1bd995f5d9e437fcf37b67d47742f35",
-  "results/raw/main_runs.json": "25cb6803d9695dbe60434945a502d5318feac44cf2e57932231a762bea379e1e"
+  "C:/Users/Ali Akarma/Documents/GitHub/CivicDividend-OS/results/raw/main.json": "7c61926a39a19f4676bd685171c2e4d056fa3305661bca6fe6fd21e06d502faa",
+  "C:/Users/Ali Akarma/Documents/GitHub/CivicDividend-OS/results/raw/main_runs.json": "e24a439fcd87807f8b7cba8a60550dac3c9c9e4e951a8b3ee107cf3e67538027"
  },
- "runtime_seconds": 174.974,
+ "runtime_seconds": 178.676,
  "seeds": [
   0,
   1,
@@ -282,5 +292,5 @@
   48,
   49
  ],
- "started_at": "2026-11-14T03:20:57+0300"
+ "started_at": "2026-12-11T02:20:42+0300"
 }

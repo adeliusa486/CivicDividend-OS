@@ -185,6 +185,7 @@ class ClassifierConfig:
     """Substitution / augmentation / new-task / safety classification."""
     enabled: bool = True
     error_rate: float = 0.0      # epsilon: probability a task class is misread
+    strategic: bool = False      # every misreading favors the owner (substitution read as augmentation)
     kind: str = "rule_based"     # this testbed's classifier is rule-based, not learned
 
 
@@ -283,7 +284,11 @@ class Config:
         return asdict(self)
 
     def hash(self) -> str:
-        blob = json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"))
+        d = self.to_dict()
+        # Keeps the hashes recorded in results/raw valid for configs without the flag.
+        if not d["classifier"]["strategic"]:
+            del d["classifier"]["strategic"]
+        blob = json.dumps(d, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 
     def copy(self) -> Config:

@@ -1,0 +1,14 @@
+extends: ../configs/base.yaml
+experiment_id: E18
+name: strategic relabeling
+description: >
+  Adversarial counterpart of E06. The same episodes are misread at 0, 5, 10
+  and 20 per cent, but every misreading favors the owner (substitution
+  reported as augmentation), the targeted relabeling Proposition 4 does not
+  cover. Compares the revenue loss with the random-error result of E06.
+arms: [B0, B6, B6c]
+seeds: 20
+classifier:
+  strategic: true
+sweep:
+  classifier.error_rate: [0.0, 0.05, 0.10, 0.20]

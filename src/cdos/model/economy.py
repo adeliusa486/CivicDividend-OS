@@ -268,7 +268,8 @@ def run(cfg: Config, seed: int | None = None, arm: str | None = None
                         (w_try * Lp) / np.maximum(Yp, 1e-12), wage_share0)
                 if cfg.classifier.enabled and cfg.classifier.error_rate > 0:
                     endogenous = _perturb_classification(
-                        endogenous, cfg.classifier.error_rate, seed, t)
+                        endogenous, cfg.classifier.error_rate, seed, t,
+                        strategic=cfg.classifier.strategic)
                 wedge_f = applied_rate(cfg.rate, nf, endogenous)
 
         # ---- marginal decision price --------------------------------------
@@ -400,10 +401,16 @@ def run(cfg: Config, seed: int | None = None, arm: str | None = None
             raise ValueError(f"unknown spending_mode {fisc.spending_mode!r}")
         else:
             needed = fisc.spend_ratio * Y + prog_spend
-        # The earned-income shield is an explicit labour tax reduction, Eq. (17).
-        shield_relief = shield_amt if not legacy else 0.0
-        tau_L_next = (needed - (rev_K + rev_auto + rev_C + lumpsum_rev
-                                + shield_relief)) / max(wage_bill, 1e-9)
+            if not legacy:
+                # The dividend is paid from the fund's distributable return,
+                # not from taxes: the budget only passes it through.
+                needed -= payout
+        # The earned-income shield, Eq. (17), is the labour tax reduction that
+        # the SAC revenue left after the fund (omega) and transition (chi)
+        # shares makes possible. That revenue is already inside rev_auto, so
+        # it is not credited a second time.
+        tau_L_next = (needed - (rev_K + rev_auto + rev_C + lumpsum_rev)) \
+            / max(wage_bill, 1e-9)
         tau_L_next = float(np.clip(tau_L_next, fisc.taul_lo, fisc.taul_hi))
         gov_rev = tau_L * wage_bill + rev_K + rev_auto + rev_C + lumpsum_rev
 
@@ -523,8 +530,14 @@ def run(cfg: Config, seed: int | None = None, arm: str | None = None
 
 
 def _perturb_classification(endogenous: dict[str, Any], epsilon: float,
-                            seed: int, period: int) -> dict[str, Any]:
+                            seed: int, period: int,
+                            strategic: bool = False) -> dict[str, Any]:
     """Apply classification error to the substitution and augmentation indices.
+
+    With ``strategic`` every misreading favors the owner: the flipped episode is
+    reported as augmentation, the relabeling Proposition 4 does not cover. The
+    same draws pick the flipped episodes, so random and strategic runs at one
+    epsilon differ only in direction.
 
     A misclassified deployment enters the entity index at the wrong end of
     [0, 1]: an episode read as augmentation when it substituted contributes
@@ -547,6 +560,8 @@ def _perturb_classification(endogenous: dict[str, Any], epsilon: float,
     flip = rng.random(n) < epsilon
     # Half the misreadings call substitution augmentation, half the reverse.
     direction = rng.random(n) < 0.5
+    if strategic:
+        direction[:] = True
     to_aug = flip & direction
     to_sub = flip & ~direction
     s[to_aug], a[to_aug] = 0.0, 1.0

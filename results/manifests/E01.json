@@ -25,7 +25,8 @@
   "classifier": {
    "enabled": true,
    "error_rate": 0.0,
-   "kind": "rule_based"
+   "kind": "rule_based",
+   "strategic": false
   },
   "displacement": {
    "eff_floor": 0.25,
@@ -185,49 +186,43 @@
  "config_hash": "f78d37f380de8620",
  "description": "Audit finding F1. The headline claim that B6c dominates was made at a single point, sigma=1.5 and gamma=0.85, with no sensitivity analysis, and the audit showed the output effect reverses sign by sigma of about 2. This maps the region of the parameter space in which the claim actually holds, and reports the Proposition 2 condition gamma > 1 - 1/sigma at every cell.\n",
  "environment": {
-  "cpu_count": 20,
+  "cpu_count": 12,
   "implementation": "CPython",
   "machine": "AMD64",
   "packages": {
-   "matplotlib": "3.10.9",
-   "numpy": "1.26.4",
+   "matplotlib": "3.11.0",
+   "numpy": "2.2.6",
    "pandas": "2.3.3",
-   "pytest": "8.4.2",
+   "pytest": "9.0.3",
    "pyyaml": "6.0.3",
-   "scipy": "1.17.1"
+   "scipy": "1.13.0"
   },
-  "platform": "Windows-10-10.0.26120-SP0",
-  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
   "python": "3.11.9",
   "python_full": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
  },
  "experiment_id": "E01",
- "finished_at": "2026-09-06T23:13:53+0300",
+ "finished_at": "2026-12-11T02:30:10+0300",
  "git": {
-  "branch": "master",
-  "describe": "v0-audit-1-g548ebd9",
+  "branch": "main",
+  "describe": "v1.0.1",
   "dirty": true,
   "dirty_files": [
-   "M src/cdos/model/fund.py",
-   "?? Dockerfile",
-   "?? Makefile",
-   "?? README.md",
-   "?? environment.yml",
-   "?? experiments/",
-   "?? pyproject.toml",
-   "?? pytest.ini",
-   "?? requirements-dev.txt",
-   "?? requirements.txt",
-   "?? scripts/_write_env.py",
-   "?? scripts/_write_experiments.py",
-   "?? scripts/make_figures.py",
-   "?? scripts/make_tables.py",
-   "?? scripts/run_all_experiments.py",
-   "?? scripts/run_experiment.py",
-   "?? tests/"
+   "M results/manifests/main.json",
+   " M results/raw/main.json",
+   " M results/raw/main_runs.json",
+   " M src/cdos/config.py",
+   " M src/cdos/model/economy.py",
+   " M tests/integration/test_wired_channels.py",
+   " M tests/regression/test_audited_baseline.py",
+   " M tests/unit/test_config_and_eval.py",
+   "?? experiments/E18_strategic_relabeling.yaml",
+   "?? results/manifests/E18.json",
+   "?? results/raw/E18.json"
   ],
-  "sha": "548ebd98126303cc2d3e3c776e4515e603ee8a54",
-  "short_sha": "548ebd9"
+  "sha": "21867c5bb8fa6acb56514596a27a6a155dae09c6",
+  "short_sha": "21867c5"
  },
  "inputs": {
   "experiments/E01_sigma_gamma.yaml": "cdda6a358721e0545a1f3f030b667e369a5db9829a7487a1c4d7c603ae6196e9"
@@ -251,9 +246,9 @@
   }
  },
  "outputs": {
-  "C:/Users/adeel/OneDrive/Desktop/4-agents-robots-taxation-financial/results/raw/E01.json": "93b4654282ded3f266434ef012de5d54899eb13a2e64fdd6345407039d4a987d"
+  "C:/Users/Ali Akarma/Documents/GitHub/CivicDividend-OS/results/raw/E01.json": "4d9ac5d73250f3654e09326e98ef668c269826576bdcd9d11307b52b64e8c5aa"
  },
- "runtime_seconds": 1051.502,
+ "runtime_seconds": 388.573,
  "seeds": [
   0,
   1,
@@ -264,7 +259,17 @@
   6,
   7,
   8,
-  9
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
  ],
- "started_at": "2026-09-06T22:56:21+0300"
+ "started_at": "2026-12-11T02:23:42+0300"
 }

@@ -1,0 +1,281 @@
+{
+ "arms": [
+  "B0",
+  "B6",
+  "B6c"
+ ],
+ "config": {
+  "attribution": {
+   "five_factor_shares": {
+    "A": 0.15,
+    "D": 0.1,
+    "H": 0.55,
+    "K": 0.1,
+    "R": 0.1
+   },
+   "machine_factors": [
+    "A",
+    "R"
+   ],
+   "method": "shapley",
+   "mode": "two_factor",
+   "phi_deduct": 1.0
+  },
+  "classifier": {
+   "enabled": true,
+   "error_rate": 0.0,
+   "kind": "rule_based",
+   "strategic": true
+  },
+  "displacement": {
+   "eff_floor": 0.25,
+   "enabled": true,
+   "lam_disp": 0.35,
+   "retrain_eff": 0.5
+  },
+  "fiscal": {
+   "spend_ratio": 0.35,
+   "spending_mode": "baseline_spending",
+   "spending_reference_arm": "B0",
+   "tau_c": 0.18,
+   "tau_c_base": 0.6,
+   "tau_k": 0.25,
+   "tau_l0": 0.3,
+   "taul_hi": 0.6,
+   "taul_lo": 0.05
+  },
+  "fund": {
+   "kappa": 0.25,
+   "omega": 0.4,
+   "r_fund_annual": 0.05,
+   "rho_payout": 0.6,
+   "sigma_t": 0.15,
+   "stability_g_assumed": 0.03,
+   "stability_mode": "warn"
+  },
+  "legacy_mode": false,
+  "nexus": {
+   "enabled": false,
+   "jurisdictions": [
+    "J1",
+    "J2",
+    "J3"
+   ],
+   "rate_multipliers": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shares": [
+    0.6,
+    0.25,
+    0.15
+   ],
+   "shifting_elasticity": 0.0
+  },
+  "numerics": {
+   "accounting_tol": 1e-08,
+   "bisect_iters": 28,
+   "strict_accounting": true,
+   "verify_bracket": true,
+   "wage_hi": 1000.0,
+   "wage_lo": 0.001
+  },
+  "policy": {
+   "aou_xi": 0.01,
+   "auto_tax": 0.06,
+   "b10_target_quantile": 0.4,
+   "b10_wage_subsidy": 0.02,
+   "b12_robot_tax": 0.03,
+   "b7_tau_k_extra": 0.05,
+   "b8_tau_c_extra": 0.03,
+   "b9_lumpsum_ratio": 0.01,
+   "dtau_k": 0.1,
+   "retrain_share": 0.6,
+   "robot_tax": 0.08,
+   "ubi_ratio": 0.02
+  },
+  "population": {
+   "alpha_beta_a": 6.0,
+   "alpha_beta_b": 4.0,
+   "alpha_hi": 0.9,
+   "alpha_lo": 0.25,
+   "exposure_hi": 0.98,
+   "exposure_intercept": 0.85,
+   "exposure_lo": 0.02,
+   "exposure_noise": 0.1,
+   "exposure_slope": 0.45,
+   "markup_hi": 0.6,
+   "markup_lo": 0.02,
+   "markup_mean": 0.22,
+   "markup_sd": 0.08,
+   "n_firms": 500,
+   "n_households": 10000,
+   "productivity_sd": 0.35,
+   "save_hi": 0.35,
+   "save_lo": 0.02,
+   "skill_sd": 0.6,
+   "wealth_mean": 4.0,
+   "wealth_sd": 1.3
+  },
+  "rate": {
+   "augmentation_wage_scale": 0.5,
+   "enabled_terms": [
+    "S",
+    "C_rent",
+    "E_disp",
+    "X_ext",
+    "R_rev",
+    "A_aug",
+    "T_train",
+    "B_broad",
+    "N_new"
+   ],
+   "fixed_A_aug": 0.0,
+   "fixed_B_broad": 0.2,
+   "fixed_C_rent": 0.0,
+   "fixed_E_disp": 0.0,
+   "fixed_N_new": 0.3,
+   "fixed_R_rev": 0.0,
+   "fixed_S": 0.0,
+   "fixed_T_train": 0.55,
+   "fixed_X_ext": 0.1,
+   "flat_rate": false,
+   "legacy_rrev_uses_S": false,
+   "map_kind": "clip",
+   "r0": 0.08,
+   "rmax": 0.25,
+   "rmin": 0.0,
+   "source_A_aug": "endogenous",
+   "source_B_broad": "fixed",
+   "source_C_rent": "endogenous",
+   "source_E_disp": "endogenous",
+   "source_N_new": "fixed",
+   "source_R_rev": "endogenous",
+   "source_S": "endogenous",
+   "source_T_train": "fixed",
+   "source_X_ext": "fixed",
+   "w_alpha": 0.1,
+   "w_beta": 0.06,
+   "w_delta": 0.04,
+   "w_eta": 0.05,
+   "w_gamma_e": 0.05,
+   "w_lambda": 0.07,
+   "w_mu": 0.05,
+   "w_nu": 0.06,
+   "w_theta": 0.09
+  },
+  "run": {
+   "arm": "B0",
+   "collect_accounting": false,
+   "collect_path": false,
+   "seed": 0,
+   "t_burn": 40,
+   "t_run": 200
+  },
+  "technology": {
+   "cobb_douglas_tol": 1e-08,
+   "decay": 0.006,
+   "eps_l": 0.3,
+   "gamma": 0.85,
+   "pm0": 1.0,
+   "sigma": 1.5
+  }
+ },
+ "config_hash": "efaff5278ab73b84",
+ "description": "Adversarial counterpart of E06. The same episodes are misread at 0, 5, 10 and 20 per cent, but every misreading favors the owner (substitution reported as augmentation), the targeted relabeling Proposition 4 does not cover. Compares the revenue loss with the random-error result of E06.\n",
+ "environment": {
+  "cpu_count": 12,
+  "implementation": "CPython",
+  "machine": "AMD64",
+  "packages": {
+   "matplotlib": "3.11.0",
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "pytest": "9.0.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.13.0"
+  },
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "python": "3.11.9",
+  "python_full": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
+ },
+ "experiment_id": "E18",
+ "finished_at": "2026-12-11T02:43:04+0300",
+ "git": {
+  "branch": "main",
+  "describe": "v1.0.1",
+  "dirty": true,
+  "dirty_files": [
+   "M results/manifests/E01.json",
+   " M results/manifests/E03.json",
+   " M results/manifests/E05.json",
+   " M results/manifests/E06.json",
+   " M results/manifests/E10.json",
+   " M results/manifests/E12.json",
+   " M results/manifests/E14.json",
+   " M results/manifests/main.json",
+   " M results/raw/E01.json",
+   " M results/raw/E03.json",
+   " M results/raw/E05.json",
+   " M results/raw/E06.json",
+   " M results/raw/E10.json",
+   " M results/raw/E12.json",
+   " M results/raw/E14.json",
+   " M results/raw/main.json",
+   " M results/raw/main_runs.json",
+   " M src/cdos/config.py",
+   " M src/cdos/model/economy.py",
+   " M tests/integration/test_wired_channels.py",
+   " M tests/regression/test_audited_baseline.py",
+   " M tests/unit/test_config_and_eval.py",
+   "?? experiments/E18_strategic_relabeling.yaml",
+   "?? results/manifests/E18.json",
+   "?? results/raw/E18.json"
+  ],
+  "sha": "21867c5bb8fa6acb56514596a27a6a155dae09c6",
+  "short_sha": "21867c5"
+ },
+ "inputs": {
+  "experiments/E18_strategic_relabeling.yaml": "3110be36c1c04429edd491855c881098f968a39b463f372c8393f3c8731979ff"
+ },
+ "notes": {
+  "source": "experiments/E18_strategic_relabeling.yaml",
+  "sweep": {
+   "classifier.error_rate": [
+    0.0,
+    0.05,
+    0.1,
+    0.2
+   ]
+  }
+ },
+ "outputs": {
+  "C:/Users/Ali Akarma/Documents/GitHub/CivicDividend-OS/results/raw/E18.json": "f6e65def4312a9eb8891dea947ad5dcbc324370401dc4beba795b15e9e4b2e4c"
+ },
+ "runtime_seconds": 92.318,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "started_at": "2026-12-11T02:41:31+0300"
+}

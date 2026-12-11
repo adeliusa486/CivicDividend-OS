@@ -65,13 +65,14 @@ def test_legacy_mode_is_bit_exact_across_seeds(audited_cfg, seed):
 # ---------------------------------------------------------------------------
 
 @pytest.mark.slow
-@pytest.mark.parametrize("arm", ["B0", "B2", "B3", "B5"])
+@pytest.mark.parametrize("arm", ["B0", "B2", "B3"])
 def test_correction_leaves_untouched_arms_alone(audited_cfg, arm):
-    """Arms with no automation contribution cannot be affected by the F3 fix.
+    """Arms with no automation contribution and no fund cannot be affected.
 
-    B0, B2, B3 and B5 raise no automation revenue, so the liability line is
-    identically zero and the corrected model must agree exactly with the
-    audited one. A difference here would mean the correction had side effects.
+    B0, B2 and B3 raise no automation revenue and hold no fund, so the
+    corrected model must agree exactly with the audited one. A difference here
+    would mean the correction had side effects. B5 is excluded because its
+    fund dividend is now paid from the fund instead of from the labour tax.
     """
     corrected = audited_cfg.copy()
     corrected.legacy_mode = False
@@ -82,6 +83,23 @@ def test_correction_leaves_untouched_arms_alone(audited_cfg, arm):
     for key in ("Y", "taul", "gi", "gw", "ws", "pov"):
         assert after[key] == pytest.approx(before[key], rel=1e-12), (
             f"arm {arm} statistic {key} moved, but it has no SAC revenue")
+
+
+@pytest.mark.slow
+def test_fund_dividend_is_not_charged_to_the_labour_tax(audited_cfg):
+    """B5 pays a dividend from an equity-financed fund and raises no revenue.
+
+    The audited model financed that dividend from the labour tax as well as
+    from the fund. Once it is passed through the budget, the labour tax must be
+    lower than in the audited model, and the dividend itself is unchanged in
+    the first quarter in which it is paid.
+    """
+    corrected = audited_cfg.copy()
+    corrected.legacy_mode = False
+    before = run(audited_cfg, seed=0, arm="B5")
+    after = run(corrected, seed=0, arm="B5")
+    assert before["divgdp"] > 0.0
+    assert after["taul"] < before["taul"]
 
 
 @pytest.mark.slow

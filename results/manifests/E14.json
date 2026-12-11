@@ -24,7 +24,8 @@
   "classifier": {
    "enabled": true,
    "error_rate": 0.0,
-   "kind": "rule_based"
+   "kind": "rule_based",
+   "strategic": false
   },
   "displacement": {
    "eff_floor": 0.25,
@@ -184,81 +185,61 @@
  "config_hash": "f78d37f380de8620",
  "description": "The machine price decline is assumed rather than calibrated, and it drives the entire automation transition, so the results should be read against it.\n",
  "environment": {
-  "cpu_count": 20,
+  "cpu_count": 12,
   "implementation": "CPython",
   "machine": "AMD64",
   "packages": {
-   "matplotlib": "3.10.9",
-   "numpy": "1.26.4",
+   "matplotlib": "3.11.0",
+   "numpy": "2.2.6",
    "pandas": "2.3.3",
-   "pytest": "8.4.2",
+   "pytest": "9.0.3",
    "pyyaml": "6.0.3",
-   "scipy": "1.17.1"
+   "scipy": "1.13.0"
   },
-  "platform": "Windows-10-10.0.26120-SP0",
-  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
   "python": "3.11.9",
   "python_full": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
  },
  "experiment_id": "E14",
- "finished_at": "2026-09-06T23:55:06+0300",
+ "finished_at": "2026-12-11T02:41:30+0300",
  "git": {
-  "branch": "master",
-  "describe": "v0-audit-4-gbec4745",
+  "branch": "main",
+  "describe": "v1.0.1",
   "dirty": true,
   "dirty_files": [
-   "M experiments/A09_phi.yaml",
-   " M results/manifests/A01.json",
-   " M results/manifests/A02.json",
-   " M results/manifests/A03.json",
-   " M results/manifests/A04.json",
-   " M results/manifests/A05.json",
-   " M results/manifests/E02.json",
+   "M results/manifests/E01.json",
    " M results/manifests/E03.json",
-   " M results/raw/E02.json",
-   " M scripts/_write_experiments.py",
-   "?? results/manifests/A09.json",
-   "?? results/manifests/A10.json",
-   "?? results/manifests/E04.json",
-   "?? results/manifests/E05.json",
-   "?? results/manifests/E06.json",
-   "?? results/manifests/E07.json",
-   "?? results/manifests/E08.json",
-   "?? results/manifests/E09.json",
-   "?? results/manifests/E10.json",
-   "?? results/manifests/E11.json",
-   "?? results/manifests/E12.json",
-   "?? results/manifests/E13.json",
-   "?? results/manifests/E14.json",
-   "?? results/manifests/E15.json",
-   "?? results/manifests/E16.json",
-   "?? results/manifests/E17.json",
-   "?? results/raw/A09.json",
-   "?? results/raw/A10.json",
-   "?? results/raw/E04.json",
-   "?? results/raw/E05.json",
-   "?? results/raw/E06.json",
-   "?? results/raw/E07.json",
-   "?? results/raw/E08.json",
-   "?? results/raw/E09.json",
-   "?? results/raw/E10.json",
-   "?? results/raw/E11.json",
-   "?? results/raw/E12.json",
-   "?? results/raw/E13.json",
-   "?? results/raw/E14.json",
-   "?? results/raw/E15.json",
-   "?? results/raw/E16.json",
-   "?? results/raw/E17.json",
-   "?? results/summaries/"
+   " M results/manifests/E05.json",
+   " M results/manifests/E06.json",
+   " M results/manifests/E10.json",
+   " M results/manifests/E12.json",
+   " M results/manifests/main.json",
+   " M results/raw/E01.json",
+   " M results/raw/E03.json",
+   " M results/raw/E05.json",
+   " M results/raw/E06.json",
+   " M results/raw/E10.json",
+   " M results/raw/E12.json",
+   " M results/raw/main.json",
+   " M results/raw/main_runs.json",
+   " M src/cdos/config.py",
+   " M src/cdos/model/economy.py",
+   " M tests/integration/test_wired_channels.py",
+   " M tests/regression/test_audited_baseline.py",
+   " M tests/unit/test_config_and_eval.py",
+   "?? experiments/E18_strategic_relabeling.yaml",
+   "?? results/manifests/E18.json",
+   "?? results/raw/E18.json"
   ],
-  "sha": "bec47454e6e40b18f392ee2de9ca897ad3120fbf",
-  "short_sha": "bec4745"
+  "sha": "21867c5bb8fa6acb56514596a27a6a155dae09c6",
+  "short_sha": "21867c5"
  },
  "inputs": {
-  "C:/Users/adeel/OneDrive/Desktop/4-agents-robots-taxation-financial/experiments/E14_decay.yaml": "da3a65e2364adbfdb2afb672904f84cf0dade0e7f27ac101653fea883b30adac"
+  "experiments/E14_decay.yaml": "da3a65e2364adbfdb2afb672904f84cf0dade0e7f27ac101653fea883b30adac"
  },
  "notes": {
-  "source": "C:/Users/adeel/OneDrive/Desktop/4-agents-robots-taxation-financial/experiments/E14_decay.yaml",
+  "source": "experiments/E14_decay.yaml",
   "sweep": {
    "technology.decay": [
     0.002,
@@ -270,9 +251,9 @@
   }
  },
  "outputs": {
-  "C:/Users/adeel/OneDrive/Desktop/4-agents-robots-taxation-financial/results/raw/E14.json": "0d51d7a0ddb3d14c9c39e860761585859fa0d55706fa4eda3cd243d123bb0d7b"
+  "C:/Users/Ali Akarma/Documents/GitHub/CivicDividend-OS/results/raw/E14.json": "c41fad8a331ab6d7b02e312f47e35d0268d3093ca6cf24677782e1ab39140b33"
  },
- "runtime_seconds": 91.729,
+ "runtime_seconds": 108.339,
  "seeds": [
   0,
   1,
@@ -283,7 +264,17 @@
   6,
   7,
   8,
-  9
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
  ],
- "started_at": "2026-09-06T23:53:34+0300"
+ "started_at": "2026-12-11T02:39:42+0300"
 }

@@ -25,7 +25,8 @@
   "classifier": {
    "enabled": true,
    "error_rate": 0.0,
-   "kind": "rule_based"
+   "kind": "rule_based",
+   "strategic": false
   },
   "displacement": {
    "eff_floor": 0.25,
@@ -185,55 +186,53 @@
  "config_hash": "f78d37f380de8620",
  "description": "Whether the ranking of arms depends on the 200-quarter reporting window. A fund still accumulating at the horizon can flatter an arm that would look different over a longer or a shorter run.\n",
  "environment": {
-  "cpu_count": 20,
+  "cpu_count": 12,
   "implementation": "CPython",
   "machine": "AMD64",
   "packages": {
-   "matplotlib": "3.10.9",
-   "numpy": "1.26.4",
+   "matplotlib": "3.11.0",
+   "numpy": "2.2.6",
    "pandas": "2.3.3",
-   "pytest": "8.4.2",
+   "pytest": "9.0.3",
    "pyyaml": "6.0.3",
-   "scipy": "1.17.1"
+   "scipy": "1.13.0"
   },
-  "platform": "Windows-10-10.0.26120-SP0",
-  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
   "python": "3.11.9",
   "python_full": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
  },
  "experiment_id": "E05",
- "finished_at": "2026-09-06T23:41:54+0300",
+ "finished_at": "2026-12-11T02:36:21+0300",
  "git": {
-  "branch": "master",
-  "describe": "v0-audit-4-gbec4745",
+  "branch": "main",
+  "describe": "v1.0.1",
   "dirty": true,
   "dirty_files": [
-   "M experiments/A09_phi.yaml",
-   " M results/manifests/E02.json",
+   "M results/manifests/E01.json",
    " M results/manifests/E03.json",
-   " M results/raw/E02.json",
-   " M scripts/_write_experiments.py",
-   "?? results/manifests/A09.json",
-   "?? results/manifests/A10.json",
-   "?? results/manifests/E04.json",
-   "?? results/manifests/E05.json",
-   "?? results/manifests/E06.json",
-   "?? results/manifests/E07.json",
-   "?? results/raw/A09.json",
-   "?? results/raw/A10.json",
-   "?? results/raw/E04.json",
-   "?? results/raw/E05.json",
-   "?? results/raw/E06.json",
-   "?? results/raw/E07.json"
+   " M results/manifests/main.json",
+   " M results/raw/E01.json",
+   " M results/raw/E03.json",
+   " M results/raw/main.json",
+   " M results/raw/main_runs.json",
+   " M src/cdos/config.py",
+   " M src/cdos/model/economy.py",
+   " M tests/integration/test_wired_channels.py",
+   " M tests/regression/test_audited_baseline.py",
+   " M tests/unit/test_config_and_eval.py",
+   "?? experiments/E18_strategic_relabeling.yaml",
+   "?? results/manifests/E18.json",
+   "?? results/raw/E18.json"
   ],
-  "sha": "bec47454e6e40b18f392ee2de9ca897ad3120fbf",
-  "short_sha": "bec4745"
+  "sha": "21867c5bb8fa6acb56514596a27a6a155dae09c6",
+  "short_sha": "21867c5"
  },
  "inputs": {
-  "C:/Users/adeel/OneDrive/Desktop/4-agents-robots-taxation-financial/experiments/E05_horizon.yaml": "0885857c19a8f12806256ec7048a43088260255f7aa87fc63649e1ea3bd927af"
+  "experiments/E05_horizon.yaml": "0885857c19a8f12806256ec7048a43088260255f7aa87fc63649e1ea3bd927af"
  },
  "notes": {
-  "source": "C:/Users/adeel/OneDrive/Desktop/4-agents-robots-taxation-financial/experiments/E05_horizon.yaml",
+  "source": "experiments/E05_horizon.yaml",
   "sweep": {
    "run.t_run": [
     80,
@@ -245,9 +244,9 @@
   }
  },
  "outputs": {
-  "C:/Users/adeel/OneDrive/Desktop/4-agents-robots-taxation-financial/results/raw/E05.json": "8fbf419f317c7e8f2da2792d22c7d6dd2a5f3bc669a67567d6c543238e294c9d"
+  "C:/Users/Ali Akarma/Documents/GitHub/CivicDividend-OS/results/raw/E05.json": "12c803a05343c96bf24aaf4760fd146a67fd2eef15c7bf24feb3b5f15e3d2ae1"
  },
- "runtime_seconds": 229.724,
+ "runtime_seconds": 152.469,
  "seeds": [
   0,
   1,
@@ -258,7 +257,17 @@
   6,
   7,
   8,
-  9
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
  ],
- "started_at": "2026-09-06T23:38:04+0300"
+ "started_at": "2026-12-11T02:33:48+0300"
 }
